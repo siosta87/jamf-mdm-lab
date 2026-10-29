@@ -1,93 +1,58 @@
-# Jamf MDM Lab - Secure iPad Workstation
+# Jamf MDM Lab: Secure iPad Workstation
 
-## Project Overview
+## Overview
 
-This lab project demonstrates how to set up a Mobile Device Management (MDM) environment using Jamf Now. The goal was to configure a secure iPad workstation with remote management capabilities, including passcode enforcement, app restrictions, and over-the-air device control.
+This lab documents an iPad enrolled in Jamf Now, with a Blueprint used to apply security settings and test remote management. This is a configuration lab with documentation and screenshots, so no application source code is required.
 
-**Tools Used:** Jamf Now, Apple Push Certificates Portal, iPadOS Safari
+**Tools:** Jamf Now, Apple Push Certificates Portal, and iPadOS Safari.
 
-**Device Enrolled:** iPad Pro (12.9", 5th generation)
+**Device:** iPad Pro, 12.9-inch, 5th generation.
 
----
+## 1. Connect Jamf Now to Apple
 
-## Phase 1 - Connect Jamf Now to Apple (APNs Certificate)
+1. Downloaded a certificate signing request from Jamf Now.
+2. Used the Apple Push Certificates Portal to create the APNs certificate.
+3. Downloaded the certificate and uploaded it to Jamf Now.
 
-Jamf requires an Apple Push Notification service (APNs) certificate to communicate securely with enrolled devices.
+The lab recorded an active APNs connection at the time of setup. Certificate validity must be checked separately for current use.
 
-Steps completed:
-- Downloaded the Certificate Signing Request (CSR) from Jamf Now
-- - Signed in to the Apple Push Certificates Portal
-  - - Created a new certificate and uploaded the CSR
-    - - Downloaded the resulting .pem certificate file
-      - - Uploaded the .pem file back to Jamf Now and saved
-       
-        - **Result:** APNs connection established and verified (active certificate issued by Apple Application Integration 2 Certification Authority, valid for 1 year)
-       
-        - ![APNs Certificate Active](apns.png)
-       
-        - ---
+![APNs configuration](apns.png)
 
-        ## Phase 2 - Create and Configure a Blueprint
+## 2. Configure a Blueprint
 
-        A Blueprint is the policy template that defines security settings applied to enrolled devices.
+1. Created a Blueprint named personal ipad lab.
+2. Required a passcode with at least six digits.
+3. Disabled the camera as a visible policy test.
+4. Assigned the Blueprint to the enrolled device.
 
-        Steps completed:
-        - Navigated to Blueprints in the left sidebar
-        - - Created a new Blueprint named "personal ipad lab"
-          - - Configured the Passcode tab: enabled "Require passcode" with a minimum of 6 digits
-            - - Configured the Restrictions tab: disabled the camera as a visual test of policy enforcement
-             
-              - **Result:** Blueprint created and assigned to 1 device
-             
-              - ![Blueprints Dashboard](blueprints.png)
-             
-              - ---
+![Blueprint dashboard](blueprints.png)
 
-              ## Phase 3 - Activate Open Enrollment
+## 3. Configure Open Enrollment
 
-              Open Enrollment creates a secure web portal that allows devices to self-enroll without requiring IT to physically handle each device.
+1. Enabled Open Enrollment.
+2. Set an access code.
+3. Selected the lab Blueprint as the default.
+4. Used the enrollment URL on the iPad.
 
-              Steps completed:
-              - Navigated to Settings > Open Enrollment
-              - - Toggled enrollment to Enabled
-                - - Set an Access Code to prevent unauthorized enrollment
-                  - - Selected "personal ipad lab" as the default Blueprint
-                    - - Copied the unique enrollment URL
-                     
-                      - **Result:** Open Enrollment active with a custom access code and blueprint assignment
-                     
-                     
-                      - ---
+![Open Enrollment configuration](open-enrollment.png)
 
-                      ## Phase 4 - Enroll the iPad
+## 4. Enroll the iPad
 
-                      Steps completed:
-                      - Opened Safari on the iPad and navigated to the enrollment URL
-                      - - Entered the access code
-                        - - Tapped Allow when prompted to download the configuration profile
-                          - - Opened Settings on the iPad and installed the downloaded profile
-                            - - Tapped Trust on the Remote Management prompt to finalize enrollment
-                             
-                              - **Result:** iPad appeared in the Jamf Now device inventory under the "personal ipad lab" blueprint
-                             
-                              - ![Device Enrolled in Jamf Now](devices.png)
-                             
-                              - ---
+1. Opened the enrollment page in Safari.
+2. Entered the enrollment access code.
+3. Downloaded and installed the management profile through Settings.
+4. Confirmed the iPad appeared in Jamf Now under the intended Blueprint.
 
-                              ## Phase 5 - Test and Verify Remote Commands
+![Device inventory](devices.png)
 
-                              Steps completed:
-                              - Confirmed the iPad appeared in the Devices dashboard
-                              - - Observed that the Camera app disappeared from the iPad home screen (confirming the Blueprint restriction applied)
-                                - - Sent a remote Lock Device command from the Jamf Now dashboard
-                                  - - Watched the iPad screen turn off and lock instantly over the air
-                                   
-                                    - ---
+## 5. Validate management
 
-                                    ## Skills Demonstrated
+The original lab notes record that the camera restriction applied and that a remote Lock Device command locked the iPad. These are recorded lab results, not a new test of the current device state.
 
-                                    - Mobile Device Management (MDM) configuration
-                                    - - Apple Push Notification service (APNs) certificate setup
-                                      - - Security policy creation and enforcement via Blueprints
-                                        - - Over-the-air device enrollment and remote management
-                                          - - Jamf Now administration
+## Skills demonstrated
+
+- APNs certificate configuration
+- MDM enrollment and inventory
+- Blueprint policy assignment
+- Passcode and restriction settings
+- Remote management verification
